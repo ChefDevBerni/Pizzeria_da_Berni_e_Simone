@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pizza-Wunschliste: Zutaten auswählen und die Bestellung als Übersicht abschicken."
+    />
+    <title>Pizzeria da Berni e Simone | Pizza-Wunschliste</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a class="brand-mark" href="#" aria-label="Pizzeria da Berni e Simone">
+          <img src="assets/werbebild.png" alt="Pizzeria da Berni e Simone" />
+        </a>
+        <p class="brand-title">
+          Pizzeria da Berni e Simone
+          <span>Forno a legna · Pizza mit Herz</span>
+        </p>
+        <a class="masthead-link" href="#pizza-form">Zur Auswahl ↓</a>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-photo" role="img" aria-label="Pizzeria da Berni e Simone"></div>
+        <div class="intro-copy">
+          <p class="eyebrow">Deine Wunschpizza</p>
+          <h1 id="intro-title">La tua pizza, come la vuoi tu.</h1>
+          <p>
+            Name eintragen, Zutaten wählen und deine Wunschliste abschicken.
+          </p>
+        </div>
+      </section>
+
+      <form id="pizza-form" action="https://formspree.io/f/mljnvlqw" method="POST">
+        <div class="field">
+          <label for="name">Dein Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">La tua selezione</p>
+            <h2>Pizzen</h2>
+          </div>
+          <button id="add-pizza" class="button button-secondary" type="button">
+            Weitere Pizza
+          </button>
+        </div>
+
+        <div id="pizzas" class="pizza-list"></div>
+
+        <div class="field">
+          <label for="note">Notiz <span>(optional)</span></label>
+          <textarea id="note" name="note" rows="3"></textarea>
+        </div>
+
+        <input type="hidden" name="_subject" value="Neue Pizza-Wunschliste" />
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" />
+        <input id="order-summary" name="bestellung" type="hidden" />
+
+        <button class="button button-primary" type="submit">Wunschliste abschicken</button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <footer>
+      <p>Pizzeria da Berni e Simone</p>
+      <p>Pizza-Wunschliste · Con amore preparata</p>
+    </footer>
+
+    <template id="pizza-template">
+      <section class="pizza-card">
+        <div class="pizza-card-heading">
+          <h3>Pizza <span class="pizza-number"></span></h3>
+          <button class="remove-pizza" type="button">Entfernen</button>
+        </div>
+        <fieldset class="ingredient-group base-group">
+          <legend>Soße / Basis <span>(Pflicht)</span></legend>
+          <div class="options"></div>
+        </fieldset>
+        <div class="topping-groups"></div>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
